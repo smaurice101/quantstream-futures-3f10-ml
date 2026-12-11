@@ -1,10 +1,10 @@
-[--solutionname--] Operating Details
+[quantstream-futures-3f10-ml] Operating Details
 ====================================
 
-Generated On: --datetime-- UTC
+Generated On: 2026-12-11 20:17:16 UTC
 
 .. note::
-   **THIS DOCUMENTATION CREATION WAS AUTOMATICALLY TRIGGERED BY:** --tssgen--
+   **THIS DOCUMENTATION CREATION WAS AUTOMATICALLY TRIGGERED BY:** TML Solution Container
 
    If this documentation was triggered by the TSS - then your solution is running in the TSS Development environment.  All ports and links will point to your TSS 
    development environment.
@@ -27,24 +27,24 @@ Generated On: --datetime-- UTC
 
    The ports below were valid for the last run of your solution, and will 
 
-   **not be valid if your [--solutionname--] container is NOT running**.
+   **not be valid if your [quantstream-futures-3f10-ml] container is NOT running**.
 
 .. tip::
-   You must have your [--solutionname--] container running before connecting to the Visualization and Airflow URLs.
+   You must have your [quantstream-futures-3f10-ml] container running before connecting to the Visualization and Airflow URLs.
 
 Github Logs
 ----------
 This is your main TSS Github logs.  All TSS processes are committed to Github and logged. 
 
 .. important::
-   --githublogs--
+   https://github.com/smaurice101/raspberrypitss/blob/main/tml-airflow/logs/logs.txt
 
 TSS Docker Run Command
 -----------------------
 This is the TML Solution Studio Docker Run command.  Note for MAC users change amd64 to arm64 in the container name. 
 
 .. note::
-   --tssdockerrun--
+   docker run -d \-\-net=host \-\-env AIRFLOWPORT=9000  -v <change to your local folder>:/dagslocalbackup:z  -v /var/run/docker.sock:/var/run/docker.sock:z  -v /your_localmachine/foldername:/rawdata:z  \-\-env GITREPOURL=https://github.com/smaurice101/raspberrypitss.git  \-\-env CHIP=amd64 \-\-env TSS=1 \-\-env SOLUTIONNAME=TSS  \-\-env EXTERNALPORT=39399  \-\-env VIPERVIZPORT=9689  \-\-env GITUSERNAME='smaurice101'  \-\-env DOCKERUSERNAME='maadsdocker'  \-\-env MQTTUSERNAME='smaurice'  \-\-env KAFKACLOUDUSERNAME='<Enter API key>'  \-\-env KAFKACLOUDPASSWORD='<Enter your API secret>'  \-\-env READTHEDOCS='<Enter your readthedocs token>'  \-\-env GITPASSWORD='<Enter personal access token>'  \-\-env DOCKERPASSWORD='<Enter your docker hub password>'  \-\-env MQTTPASSWORD='<Enter your mqtt password>'  \-\-env UPDATE=1  maadsdocker/tml-solution-studio-with-airflow-amd64
 
 TSS Docker Run Command: Parameter Explanation
 ^^^^^^^^^^^^^^^^^^^^^^
@@ -82,17 +82,17 @@ TSS Docker Run Command: Parameter Explanation
        If you are running MAC, use **CHIP=ARM64**
    * - \-\-env TSS=1
      - This is the TSS value and MUST be 1.
-   * - \-\-env AIRFLOWPORT=--airflowport--
+   * - \-\-env AIRFLOWPORT=9000
      - This is the airflow port for TSS.  Connect to TSS from your browser:
 
-       http://localhost:--airflowport--
+       http://localhost:9000
    * - \-\-env SOLUTIONNAME=TSS
      - This is the solution name.
-   * - \-\-env VIPERVIZPORT=--vipervizport--
+   * - \-\-env VIPERVIZPORT=9689
      - This is the port the Viperviz binary will listen on for connections.
 
        Note: If VIPERVIZPORT=-1, a random free port is selected by TSS.
-   * - \-\-env EXTERNALPORT=--externalport--
+   * - \-\-env EXTERNALPORT=39399
      - This is the external port that will be assigned to your TSS solution for external access.
 
        You will need this port in the `REST <https://tml.readthedocs.io/en/latest/tmlbuilds.html#step-3b-i-rest-api-client>`_, and `gRPC 
@@ -127,7 +127,7 @@ TSS Docker Run Command: Parameter Explanation
      - This is your API key from Confluent Cloud
    * - \-\-env KAFKACLOUDPASSWORD
      - This is your API Secret from Confluent Cloud.
-   * - --tsscontainer--
+   * - maadsdocker/tml-solution-studio-with-airflow-amd64
      - This is the TSS container name for AMD64
 
        If using MAC/Unix use: maadsdocker/tml-solution-studio-with-airflow-arm64
@@ -137,21 +137,21 @@ TSS Dashboard URL
 This is the visualization URL for your TSS dashboard. Note ports may change at runtime.  The solution documentation will update automatically.
 
 .. important::
-   --tssvisualizationurl--
+   http://localhost:9689/qsmainfutures.php?topic=iot-preprocess,iot-preprocess2&offset=-1&groupid=&rollbackoffset=400&topictype=prediction&append=0&secure=1
 
 TSS Airflow Port
 --------------------------
 
 This is the airflow port in your TSS solution container.  
 
-It can be accessed by entering: http://localhost:--airflowport--
+It can be accessed by entering: http://localhost:9000
 
 TSS Log File Dashboard
 -----------------------
 This is the log file dashboard for your development TML solution running in TSS.
 
 .. important::
-   --tsslogfile--
+   http://localhost:9689/viperlogs.html?topic=viperlogs&append=0
 
 .. note::
    It should be noted that your solution is running in the TSS Development Environment. This gives TML developers a very good way to test their TML solutions 
@@ -164,7 +164,7 @@ Your Solution Docker Container
 --------------------------
 
 .. important::
-   --dockercontainer--
+   Refer to the original solution container and documenation here: https://quantstream-futures-3f10-ml.readthedocs.io/en/latest/operating.html
 
 Your Solution Docker Run Command 
 -----------------------
@@ -172,7 +172,31 @@ This is the Docker Run command for your solution container.  Note ports may chan
 
 .. code-block::
 
-   --dockerrun--
+   docker run -d -p 7050:7050 -p 7040:7040 -p 7060:7060 \
+          --env TSS=0 \
+          --env SOLUTIONNAME=quantstream-futures-3f10-ml \
+          --env SOLUTIONDAG=solution_preprocessing_ml_dag-quantstream-futures-3f10 \
+          --env GITUSERNAME=<Enter Github Username> \
+          --env GITPASSWORD='<Enter Github Password>' \          
+          --env GITREPOURL=<Enter Github Repo URL> \
+          --env SOLUTIONEXTERNALPORT=7050 \
+          -v /var/run/docker.sock:/var/run/docker.sock:z \
+          -v /your_localmachine/foldername:/rawdata:z \
+          --env CHIP=amd64 \
+          --env SOLUTIONAIRFLOWPORT=7040 \
+          --env SOLUTIONVIPERVIZPORT=7060 \
+          --env DOCKERUSERNAME='' \
+          --env EXTERNALPORT=39399 \
+          --env KAFKABROKERHOST=127.0.0.1:9092 \                    
+          --env KAFKACLOUDUSERNAME='<Enter API key>' \
+          --env KAFKACLOUDPASSWORD='<Enter API secret>' \          
+          --env SASLMECHANISM=PLAIN \                    
+          --env VIPERVIZPORT=9689 \
+          --env MQTTUSERNAME='' \
+          --env MQTTPASSWORD='' \          
+          --env AIRFLOWPORT=9000 \
+          --env READTHEDOCS='<Enter Readthedocs token>' \ 
+          maadsdocker/quantstream-futures-3f10-ml-amd64:latest
 
 .. tip::
    You can use DEMO credentials for testing and quickly seeing the power of TSS and TML.  
@@ -183,7 +207,7 @@ Your Solution Docker Run Command: Parameter Explanation
 ^^^^^^^^^^^^^^^^^^^^^^
 
 .. important::
-   --dockerinstructions--
+   Please ask the developer of this solution.
 
 .. list-table::
 
@@ -203,11 +227,11 @@ Your Solution Docker Run Command: Parameter Explanation
      - This is the name of the DAG that comprises your solution.
 
        This DAG is triggered automatically when you run this container.
-   * - \-\-env  SOLUTIONVIPERVIZPORT=--solutionvipervizport--
+   * - \-\-env  SOLUTIONVIPERVIZPORT=7060
      - This is the port Viperviz is listening.  
 
        You point your browser to this port. See :ref:`Your Solution Dashboard URL`
-   * - \-\-env CLIENTPORT=--clientport--
+   * - \-\-env CLIENTPORT=Not Applicable
      - Use this port if you are externally connecting to the TML/TSS solution using
 
        REST API or gRPC clients.  You will need this port in the `REST <https://tml.readthedocs.io/en/latest/tmlbuilds.html#step-3b-i-rest-api-client>`_, and `gRPC <https://tml.readthedocs.io/en/latest/tmlbuilds.html#step-3c-i-grpc-api-client>`_ clients.
@@ -217,13 +241,13 @@ Your Solution Docker Run Command: Parameter Explanation
        for a connection as shown here: :ref:`Your Solution TML Binaries`
 
        In the TMUX window **Viper-produce**: :ref:`Your Solution TMUX Windows` 
-   * - \-\-env  VIPERVIZPORT=--vipervizport--
+   * - \-\-env  VIPERVIZPORT=9689
      - This is the port Viperviz is listening in TSS.  
 
        You point your browser to this port. See :ref:`Your Solution Dashboard URL`
-   * - \-\-env  AIRFLOWPORT=--airflowport--
+   * - \-\-env  AIRFLOWPORT=9000
      - This is the port for Airflow in TSS solution studio container.
-   * - \-\-env  SOLUTIONAIRFLOWPORT=--solutionairflowport--
+   * - \-\-env  SOLUTIONAIRFLOWPORT=7040
      - This is the port for Airflow in TML solution container.
 
        Note: This is provided mainly for debugging and testing purposes only.
@@ -241,13 +265,13 @@ Your Solution Docker Run Command: Parameter Explanation
      - This is the readthedocs API token you created.
 
        Refer to: `Set up readthedocs <https://tml.readthedocs.io/en/latest/readthedocs.html>`_
-   * - \-\-env CHIP=--chip--
+   * - \-\-env CHIP=amd64
      - This is the chip family of your OS.
-   * - \-\-env EXTERNALPORT=--externalport--
+   * - \-\-env EXTERNALPORT=39399
      - This is the external port that you can use when making an external 
     
        connection to your TML solution running in TSS Dev environment.
-   * - \-\-env SOLUTIONEXTERNALPORT=--solutionexternalport--
+   * - \-\-env SOLUTIONEXTERNALPORT=7050
      - This is the external port that you can use when making an external connection to your TML solution
 
        for external data ingestion.  if SOLUTIONEXTERNALPORT=-1, TSS selects a free port randomly.
@@ -259,7 +283,7 @@ Your Solution Docker Run Command: Parameter Explanation
      - This is your API key from Confluent Cloud
    * - \-\-env KAFKACLOUDPASSWORD
      - This is your API Secret from Confluent Cloud.
-   * - --justcontainer--
+   * - maadsdocker/quantstream-futures-3f10-ml-amd64
      - Your solution container name. 
 
 Your Solution Airflow Port
@@ -267,10 +291,10 @@ Your Solution Airflow Port
 
 This is the airflow port in your solution container.  
 
-It can be accessed by entering: http://localhost:--solutionairflowport--
+It can be accessed by entering: http://localhost:7040
 
 .. important::
-   --solutionairflowport--
+   7040
 
    Note: This port will change when SOLUTIONAIRFLOWPORT=-1, you can set it to 
 
@@ -281,7 +305,7 @@ Your Solution External Port
 This is the Docker Run command for your solution container.  Note ports may change at runtime. The solution documentation will update automatically.
 
 .. important::
-   --solutionexternalport--
+   7050
 
    This is the external port that you can use when making an external connection to your TML solution for external data ingestion.  You will need this port in the `REST <https://tml.readthedocs.io/en/latest/tmlbuilds.html#step-3b-i-rest-api-client>`_, and `gRPC <https://tml.readthedocs.io/en/latest/tmlbuilds.html#step-3c-i-grpc-api-client>`_ clients.
 
@@ -333,14 +357,14 @@ Your Solution Dashboard URL
 This is the visualization URL for your TML dashboard. Note ports may change at runtime.  The solution documentation will update automatically.
 
 .. important::
-   --visualizationurl--
+   http://localhost:7060/qsmainfutures.php?topic=iot-preprocess,iot-preprocess2&offset=-1&groupid=&rollbackoffset=400&topictype=prediction&append=0&secure=1
 
 Your Solution Log File Dashboard
 -----------------------
 This is the log file dashboard for your TML solution running.
 
 .. important::
-   --solutionlogfile--
+   http://localhost:7060/viperlogs.html?topic=viperlogs&append=0
 
 Your Solution Dashboard URL: Parameter Explanation
 ^^^^^^^^^^^^^^^^^^^^^^
@@ -349,11 +373,11 @@ Your Solution Dashboard URL: Parameter Explanation
 
    * - **Parameter**
      - **Explanation**
-   * - http://localhost:--solutionvipervizport--/<html file>
+   * - http://localhost:7060/<html file>
      - This is the URL pointing to an html file running inside your solution container.
 
        Refer to: `TML Real-time dashboards <https://tml.readthedocs.io/en/latest/dashboards.html>`_
-   * - SOLUTIONVIPERVIZPORT=--solutionvipervizport--
+   * - SOLUTIONVIPERVIZPORT=7060
      - This is the port `Viperviz <https://tml.readthedocs.io/en/latest/usage.html>`_ is listening on.
    * - topic
      - This is the topic that the TML binary `Viperviz <https://tml.readthedocs.io/en/latest/usage.html>`_ 
@@ -382,39 +406,39 @@ Your Solution Dashboard URL: Parameter Explanation
 
        If secure=1, data are encrypted, secure=0 no encryption.
 
-[--solutionname--] Github Repo
+[quantstream-futures-3f10-ml] Github Repo
 ---------------
 This is the Github repo for all your solution code
 
 .. important::
-   --gitrepo--
+   https://github.com/smaurice101/raspberrypitss/tree/main/tml-airflow/dags/tml-solutions/quantstream-futures-3f10
 
 Readthedocs URL
 ---------------
 This is this URL.
 
 .. important::
-   --readthedocs--
+   https://quantstream-futures-3f10-ml.readthedocs.io
 
 Solution Trigger DAG
 ----------------
 This is the name of the solution DAG you chose to trigger.
 
 .. important::
-   --triggername--
+   solution_preprocessing_ml_dag-quantstream-futures-3f10
 
 Your Solution TML Binaries 
 -----------------------
 These are the ports the TML binaries are listening on.
 
 .. important::
-   --tmlbinaries--
+   VIPERHOST_PRODUCE=0.0.0.0, VIPERPORT_PRODUCE=7050, VIPERHOST_PREPOCESS=172.17.0.2, VIPERPORT_PREPROCESS=38051, VIPERHOST_PREPOCESS2=172.17.0.2, VIPERPORT_PREPROCESS2=46855, VIPERHOST_PREPOCESS_PGPT=172.17.0.2, VIPERPORT_PREPROCESS_PGPT=41563, VIPERHOST_ML=172.17.0.2, VIPERPORT_ML=40401, VIPERHOST_PREDCT=172.17.0.2, VIPERPORT_PREDICT=45539, HPDEHOST=172.17.0.2, HPDEPORT=34273, HPDEHOST_PREDICT=172.17.0.2, HPDEPORT_PREDICT=33163
 
 Your Solution TMUX Windows 
 -----------------------
 
 .. important::
-   --tmuxwindows--
+   python-produce-6167-quantstream-futures-3f10-ml,solution_preprocessing_ml_dag-quantstream-futures-3f10, python-preprocess-395-quantstream-futures-3f10-ml,solution_preprocessing_ml_dag-quantstream-futures-3f10, python-predict-7849-quantstream-futures-3f10-ml,solution_preprocessing_ml_dag-quantstream-futures-3f10, python-ml-9014-quantstream-futures-3f10-ml,solution_preprocessing_ml_dag-quantstream-futures-3f10, viper-produce, viper-preprocess, viper-preprocess-pgpt, viper-preprocess-agenticai, viper-ml, viper-predict
 
 - Your solution is running in these  
 
